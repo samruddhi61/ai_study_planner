@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Study Planner</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background: #22c55e;
+      color: white;
+    }
+    .card {
+      background: #1e293b;
+      padding: 15px;
+      margin: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>📚 AI Study Planner</h1>
+
+<input id="subject" placeholder="Subject">
+<input id="topics" placeholder="Topics (comma separated)">
+<input id="deadline" type="date">
+<br>
+<button onclick="generatePlan()">Generate Plan</button>
+
+<div id="output"></div>
+
+<script>
+function generatePlan() {
+  const subject = document.getElementById("subject").value;
+  const topics = document.getElementById("topics").value.split(",");
+  const deadline = new Date(document.getElementById("deadline").value);
+  const today = new Date();
+
+  let days = Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+  if (days <= 0) {
+    alert("Deadline must be in future!");
+    return;
+  }
+
+  let plan = "";
+  let topicsPerDay = Math.ceil(topics.length / days);
+
+  for (let i = 0; i < days; i++) {
+    let start = i * topicsPerDay;
+    let end = start + topicsPerDay;
+    let dayTopics = topics.slice(start, end);
+
+    if (dayTopics.length === 0) break;
+
+    plan += `
+      <div class="card">
+        <h3>Day ${i + 1}</h3>
+        <p>${dayTopics.join(", ")}</p>
+      </div>
+    `;
+  }
+
+  document.getElementById("output").innerHTML = `
+    <h2>${subject} Plan</h2>
+    ${plan}
+  `;
+}
+</script>
+
+</body>
+</html>
